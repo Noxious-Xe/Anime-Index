@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anime Search Index</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .anime-card {
+            transition: all 0.3s ease;
+        }
+        .anime-card:hover {
+            transform: scale(1.03);
+            box-shadow: 0 0 15px rgba(59, 130, 246, 0.5);
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-100 font-sans">
+    <div class="container mx-auto p-6">
+        <h1 class="text-4xl font-extrabold text-center mb-8 text-blue-400">Anime Search Index</h1>
+        <div class="bg-gray-800 p-8 rounded-xl shadow-lg mb-10">
+            <div class="flex flex-col md:flex-row gap-4">
+                <input 
+                    id="searchInput" 
+                    type="text" 
+                    placeholder="Search by anime name..." 
+                    class="w-full md:w-1/3 p-3 bg-gray-700 border border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 text-gray-100 placeholder-gray-400"
+                >
+                <select id="genreSelect" class="w-full md:w-1/3 p-3 bg-gray-700 border border-gray-600 rounded-lg focus:outline-none text-gray-100">
+                    <option value="">Select Genre</option>
+                    <option value="1">Action</option>
+                    <option value="2">Adventure</option>
+                    <option value="5">Avant Garde</option>
+                    <option value="46">Award Winning</option>
+                    <option value="28">Boys Love</option>
+                    <option value="4">Comedy</option>
+                    <option value="8">Drama</option>
+                    <option value="10">Fantasy</option>
+                    <option value="26">Girls Love</option>
+                    <option value="47">Gourmet</option>
+                    <option value="14">Horror</option>
+                    <option value="7">Mystery</option>
+                    <option value="22">Romance</option>
+                    <option value="24">Sci-Fi</option>
+                    <option value="36">Slice of Life</option>
+                    <option value="30">Sports</option>
+                    <option value="37">Supernatural</option>
+                    <option value="41">Suspense</option>
+                    <option value="9">Ecchi</option>
+                    <option value="49">Erotica</option>
+                    <option value="12">Hentai</option>
+                </select>
+                <select id="themeSelect" class="w-full md:w-1/3 p-3 bg-gray-700 border border-gray-600 rounded-lg focus:outline-none text-gray-100">
+                    <option value="">Select Theme</option>
+                    <option value="50">Adult Cast</option>
+                    <option value="51">Anthropomorphic</option>
+                    <option value="52">CGDCT</option>
+                    <option value="53">Childcare</option>
+                    <option value="54">Combat Sports</option>
+                    <option value="55">Crossdressing</option>
+                    <option value="56">Delinquents</option>
+                    <option value="3">Detective</option>
+                    <option value="57">Educational</option>
+                    <option value="58">Gag Humor</option>
+                    <option value="59">Gore</option>
+                    <option value="35">Harem</option>
+                    <option value="60">High Stakes Game</option>
+                    <option value="13">Historical</option>
+                    <option value="62">Idols (Female)</option>
+                    <option value="63">Idols (Male)</option>
+                    <option value="64">Isekai</option>
+                    <option value="65">Iyashikei</option>
+                    <option value="66">Love Polygon</option>
+                    <option value="67">Love Status Quo</option>
+                    <option value="68">Magical Sex Shift</option>
+                    <option value="16">Mahou Shoujo</option>
+                    <option value="17">Martial Arts</option>
+                    <option value="18">Mecha</option>
+                    <option value="69">Medical</option>
+                    <option value="38">Military</option>
+                    <option value="19">Music</option>
+                    <option value="6">Mythology</option>
+                    <option value="70">Organized Crime</option>
+                    <option value="71">Otaku Culture</option>
+                    <option value="20">Parody</option>
+                    <option value="72">Performing Arts</option>
+                    <option value="73">Pets</option>
+                    <option value="40">Psychological</option>
+                    <option value="74">Racing</option>
+                    <option value="72">Reincarnation</option>
+                    <option value="75">Reverse Harem</option>
+                    <option value="76">Romantic Subtext</option>
+                    <option value="21">Samurai</option>
+                    <option value="23">School</option>
+                    <option value="77">Showbiz</option>
+                    <option value="29">Space</option>
+                    <option value="78">Strategy Game</option>
+                    <option value="31">Super Power</option>
+                    <option value="76">Survival</option>
+                    <option value="32">Team Sports</option>
+                    <option value="79">Time Travel</option>
+                    <option value="80">Vampire</option>
+                    <option value="81">Video Game</option>
+                    <option value="82">Villainess</option>
+                    <option value="83">Visual Arts</option>
+                    <option value="84">Workplace</option>
+                    <option value="85">Urban Fantasy</option>
+                </select>
+                <select id="demographicSelect" class="w-full md:w-1/3 p-3 bg-gray-700 border border-gray-600 rounded-lg focus:outline-none text-gray-100">
+                    <option value="">Select Demographic</option>
+                    <option value="43">Josei</option>
+                    <option value="15">Kids</option>
+                    <option value="42">Seinen</option>
+                    <option value="25">Shoujo</option>
+                    <option value="27">Shounen</option>
+                </select>
+            </div>
+            <button 
+                id="searchButton" 
+                class="mt-6 w-full md:w-auto bg-blue-600 text-white p-3 rounded-lg hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
+            >
+                Search Anime
+            </button>
+        </div>
+
+        <div id="results" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+        <div id="loadMoreContainer" class="text-center mt-10">
+            <button 
+                id="loadMoreButton" 
+                class="bg-blue-600 text-white p-3 rounded-lg hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 hidden"
+            >
+                Load More
+            </button>
+        </div>
+    </div>
+
+    <script>
+        const searchInput = document.getElementById('searchInput');
+        const genreSelect = document.getElementById('genreSelect');
+        const themeSelect = document.getElementById('themeSelect');
+        const demographicSelect = document.getElementById('demographicSelect');
+        const searchButton = document.getElementById('searchButton');
+        const resultsDiv = document.getElementById('results');
+        const loadMoreButton = document.getElementById('loadMoreButton');
+        const loadMoreContainer = document.getElementById('loadMoreContainer');
+
+        let currentPage = 1;
+        let lastPage = 1;
+        let currentParams = '';
+
+        async function fetchAnime(page = 1) {
+            resultsDiv.innerHTML = page === 1 ? '<p class="text-center text-gray-400">Loading...</p>' : resultsDiv.innerHTML;
+            
+            let url = `https://api.jikan.moe/v4/anime?page=${page}&`;
+            const params = new URLSearchParams(currentParams);
+
+            try {
+                const response = await fetch(url + params.toString());
+                const data = await response.json();
+                
+                if (page === 1) resultsDiv.innerHTML = '';
+                if (data.data.length === 0) {
+                    resultsDiv.innerHTML = '<p class="text-center text-gray-400">No results found.</p>';
+                    loadMoreButton.classList.add('hidden');
+                    return;
+                }
+
+                lastPage = data.pagination.last_visible_page;
+                data.data.forEach(anime => {
+                    const genres = anime.genres.map(g => g.name).join(', ');
+                    const themes = anime.themes.map(t => t.name).join(', ');
+                    const demographics = anime.demographics.map(d => d.name).join(', ');
+                    
+                    const card = document.createElement('div');
+                    card.className = 'anime-card bg-gray-800 p-5 rounded-xl shadow-lg';
+                    card.innerHTML = `
+                        <img src="${anime.images.jpg.image_url}" alt="${anime.title}" class="w-full h-56 object-cover rounded-lg mb-4">
+                        <h2 class="text-2xl font-bold text-gray-100">${anime.title}</h2>
+                        <p class="text-gray-400"><strong>Score:</strong> ${anime.score || 'N/A'}</p>
+                        <p class="text-gray-400"><strong>Episodes:</strong> ${anime.episodes || 'N/A'}</p>
+                        <p class="text-gray-400"><strong>Genres:</strong> ${genres || 'N/A'}</p>
+                        <p class="text-gray-400"><strong>Themes:</strong> ${themes || 'N/A'}</p>
+                        <p class="text-gray-400"><strong>Demographics:</strong> ${demographics || 'N/A'}</p>
+                        <p class="text-gray-300 mt-3 line-clamp-3">${anime.synopsis ? anime.synopsis.substring(0, 150) + '...' : 'No synopsis available.'}</p>
+                        <a href="${anime.url}" target="_blank" class="text-blue-400 hover:text-blue-300">View on MyAnimeList</a>
+                    `;
+                    resultsDiv.appendChild(card);
+                });
+
+                if (currentPage < lastPage) {
+                    loadMoreButton.classList.remove('hidden');
+                } else {
+                    loadMoreButton.classList.add('hidden');
+                }
+            } catch (error) {
+                resultsDiv.innerHTML = '<p class="text-center text-red-400">Error fetching data. Please try again later.</p>';
+                loadMoreButton.classList.add('hidden');
+            }
+        }
+
+        searchButton.addEventListener('click', () => {
+            currentPage = 1;
+            const params = new URLSearchParams();
+            if (searchInput.value) params.append('q', searchInput.value);
+            if (genreSelect.value) params.append('genres', genreSelect.value);
+            if (themeSelect.value) params.append('themes', themeSelect.value);
+            if (demographicSelect.value) params.append('demographics', demographicSelect.value);
+            currentParams = params.toString();
+            fetchAnime(currentPage);
+        });
+
+        loadMoreButton.addEventListener('click', () => {
+            currentPage++;
+            fetchAnime(currentPage);
+        });
+    </script>
+</body>
+</html>
